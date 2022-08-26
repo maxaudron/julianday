@@ -54,14 +54,20 @@ impl From<NaiveDate> for JulianDay {
     }
 }
 
+impl From<i32> for JulianDay {
+    fn from(date: i32) -> Self {
+        JulianDay::new(date)
+    }
+}
+
 impl Into<i32> for JulianDay {
-    fn into (self) -> i32 {
+    fn into(self) -> i32 {
         self.inner()
     }
 }
 
 impl Into<ModifiedJulianDay> for JulianDay {
-    fn into (self) -> ModifiedJulianDay {
+    fn into(self) -> ModifiedJulianDay {
         ModifiedJulianDay(self.inner() - 2400001)
     }
 }
@@ -99,40 +105,46 @@ impl JulianDay {
 }
 
 #[derive(Clone, Debug, PartialEq)]
-pub struct ModifiedJulianDay (i32);
+pub struct ModifiedJulianDay(i32);
 
 impl From<NaiveDate> for ModifiedJulianDay {
     /// Get a ModifiedJulianDay from a NaiveDate
-    fn from (date: NaiveDate) -> Self {
-        let jd : JulianDay = date.into();
+    fn from(date: NaiveDate) -> Self {
+        let jd: JulianDay = date.into();
         ModifiedJulianDay(jd.inner() - 2400001)
     }
 }
 
+impl From<i32> for ModifiedJulianDay {
+    fn from(date: i32) -> Self {
+        ModifiedJulianDay::new(date)
+    }
+}
+
 impl Into<i32> for ModifiedJulianDay {
-    fn into (self) -> i32 {
+    fn into(self) -> i32 {
         self.inner()
     }
 }
 
 impl Into<JulianDay> for ModifiedJulianDay {
-    fn into (self) -> JulianDay {
+    fn into(self) -> JulianDay {
         JulianDay(self.inner() + 2400001)
     }
 }
 
 impl ModifiedJulianDay {
-    pub fn new (day: i32) -> Self {
+    pub fn new(day: i32) -> Self {
         ModifiedJulianDay(day)
     }
 
-    pub fn inner (self) -> i32 {
+    pub fn inner(self) -> i32 {
         let ModifiedJulianDay(day) = self;
         return day;
     }
 
-    pub fn to_date (self) -> NaiveDate {
-        let jd = JulianDay(self.inner() + 2400001); 
+    pub fn to_date(self) -> NaiveDate {
+        let jd = JulianDay(self.inner() + 2400001);
         jd.to_date()
     }
 }
@@ -190,16 +202,27 @@ mod tests {
     #[test]
     fn test_casts() {
         let jd = JulianDay(2458898);
-        let days :i32 = jd.into();
+        let days: i32 = jd.into();
         assert_eq!(days, 2458898);
+
         let mjd = ModifiedJulianDay(58897);
-        let days :i32 = mjd.into(); 
+        let days: i32 = mjd.into();
         assert_eq!(days, 58897);
+
         let mjd = ModifiedJulianDay(1);
-        let jd : JulianDay = mjd.into();
+        let jd: JulianDay = mjd.into();
         assert_eq!(jd, JulianDay::new(2400002));
+
         let jd = JulianDay(2400010);
-        let mjd : ModifiedJulianDay = jd.into();
+        let mjd: ModifiedJulianDay = jd.into();
         assert_eq!(mjd, ModifiedJulianDay::new(9));
+
+        let days: i32 = 2458898;
+        let jd: JulianDay = days.into();
+        assert_eq!(jd, JulianDay(2458898));
+
+        let days: i32 = 2458898;
+        let mjd: ModifiedJulianDay = days.into();
+        assert_eq!(mjd, ModifiedJulianDay(2458898));
     }
 }
