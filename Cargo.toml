@@ -1,15 +1,28 @@
 [package]
 name = "julianday"
 version = "1.2.0"
-authors = ["Max Audron"]
+authors = ["Max Audron <me@audron.dev>"]
 license = "MIT"
 description = "Julian day is the continuous count of days since the beginning of the Julian Period. This crate implements a method to convert a JulianDay or ModifiedJulianDay to and from the chrono's NaiveDate."
 repository = "https://gitlab.com/cocainefarm/julianday"
 readme = "README.md"
 categories = ["date-and-time"]
-edition = "2021"
+edition = "2024"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-chrono = "0.4"
+chrono = { version = "0.4", optional = true }
+jiff = { version = "1", optional = true }
+
+[features]
+default = ["chrono"]
+
+chrono = ["dep:chrono"]
+jiff = ["dep:jiff"]
+
+[package.metadata.docs.rs]
+# document all features
+all-features = true
+# defines the configuration attribute `docsrs`
+rustdoc-args = ["--cfg", "docsrs"]
